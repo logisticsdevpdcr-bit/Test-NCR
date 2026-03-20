@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบแจ้งเคส NCR</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fdf6f9;
+    margin: 0;
+}
+
+.container {
+    max-width: 480px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #6b8fa3;
+}
+
+label {
+    margin-top: 15px;
+    display: block;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #f9fbfc;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #cde7f0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b6dbe7;
+}
+
+.success {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+    color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ระบบแจ้งเคส NCR</h1>
+
+    <form id="ncrForm"
+          target="hidden_iframe"
+          method="POST"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSdHEsvGt1TDGNe3tS-PvJfzZMEvQT7yCj3xWJRxAcJJei1azg/formResponse">
+
+        <label>ผู้แจ้ง</label>
+        <input type="text"
+               name="entry.613010708"
+               pattern="[A-Za-zก-๙ ]+"
+               required
+               placeholder="กรอกชื่อผู้แจ้ง">
+
+        <label>สิ่งที่ต้องการแจ้ง</label>
+        <select name="entry.2081543466" required>
+            <option value="">-- เลือก --</option>
+            <option>หาของไม่เจอ</option>
+            <option>ของไม่ครบ</option>
+            <option>Location ผิด</option>
+            <option>ของแตก</option>
+            <option>กล่องขาด</option>
+        </select>
+
+        <label>DO</label>
+        <input type="text"
+               name="entry.2061708693"
+               pattern="[0-9]+"
+               inputmode="numeric"
+               required
+               placeholder="ตัวเลขเท่านั้น">
+
+        <label>Article</label>
+        <input type="text"
+               name="entry.1871901449"
+               pattern="[0-9]+"
+               inputmode="numeric"
+               required
+               placeholder="ตัวเลขเท่านั้น">
+
+        <label>Location</label>
+        <input type="text"
+               name="entry.889342979"
+               required
+               placeholder="เช่น BJ00435">
+
+        <button type="submit">ส่งข้อมูล</button>
+
+        <div class="success" id="successMsg">
+            ✅ บันทึกข้อมูลเรียบร้อย
+        </div>
+    </form>
+
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+</div>
+
+<script>
+const form = document.getElementById('ncrForm');
+const successMsg = document.getElementById('successMsg');
+
+form.addEventListener('submit', function () {
+    setTimeout(() => {
+        successMsg.style.display = 'block';
+        form.reset();
+    }, 400);
+});
+</script>
+
+</body>
+</html>
